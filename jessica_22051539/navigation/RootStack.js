@@ -1,0 +1,16 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import WelcomeScreen from '../screens/WelcomeScreen';
+import DrawerNavigator from './DrawerNavigator';
+import EditProfileScreen from '../screens/EditProfileScreen';
+
+const Stack = createNativeStackNavigator();
+
+export default function RootStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="Welcome" component={WelcomeScreen} />
+      <Stack.Screen name="Main" component={DrawerNavigator} options={{ headerShown: false }} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+    </Stack.Navigator>
+  );
+}
